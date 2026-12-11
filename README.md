@@ -2,9 +2,9 @@
 
 # London: Ghost Signal
 
-**My cybersecurity portfolio as a 3D game. Walk a rainy night-time London street, enter buildings and complete missions to explore my SOC lab, ThreatIQ, experience and certifications.**
+My cybersecurity portfolio as a 3D game. Walk a rainy night-time London street, enter buildings and complete missions to explore my SOC lab, ThreatIQ, experience and certifications.
 
-### [▶ Play it live](https://rajul97.github.io/london-ghost-signal/)
+### [Play it live](https://rajul97.github.io/london-ghost-signal/)
 
 ![Three.js](https://img.shields.io/badge/Three.js-WebGL-000000?style=flat-square&logo=threedotjs&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-build-646CFF?style=flat-square&logo=vite&logoColor=white)
@@ -19,14 +19,14 @@
 
 ## What you can do
 
-- **Explore** a stylised London street with buses, black cabs and a phone box, in third person
-- **Complete missions** that lead to each project, with a mission list, minimap and on-screen prompts
-- **Open in-world terminals** that show project details, lab screenshots (Wazuh, Splunk) and certifications
-- **Fast travel** between locations or take the guided tour
-- **Change the mood:** lo-fi, synthwave or ambient music, rain and rain sound, visual effects, photo mode
-- **Play anywhere:** keyboard on desktop, virtual joystick on mobile
-- **Simple mode:** a plain, fast-loading text version of the portfolio for recruiters in a hurry
-- **Download my CV** directly from the game
+- Explore a stylised London street with buses, black cabs and a phone box, in third person
+- Complete missions that lead to each project, with a mission list, minimap and on-screen prompts
+- Open in-world terminals that show project details, lab screenshots (Wazuh, Splunk) and certifications
+- Fast travel between locations or take the guided tour
+- Change the mood: lo-fi, synthwave or ambient music, rain and rain sound, visual effects, photo mode
+- Play anywhere: keyboard on desktop, virtual joystick on mobile
+- Simple mode: a plain, fast-loading text version of the portfolio for recruiters in a hurry
+- Download my CV directly from the game
 
 ## Under the hood
 
@@ -50,7 +50,7 @@ london-ghost-signal/
 └── Rajul_Gupta_CV.pdf
 ```
 
-This repository holds the **built site**. To run it locally, serve the folder over HTTP (modules and models do not load from `file://`):
+This repository holds the built site. To run it locally, serve the folder over HTTP (modules and models do not load from `file://`):
 
 ```bash
 git clone https://github.com/rajul97/london-ghost-signal.git
@@ -67,6 +67,6 @@ python -m http.server 8000     # open http://localhost:8000
 
 <div align="center">
 
-**[Rajul Gupta](https://github.com/rajul97)** · SOC Analyst · London · [LinkedIn](https://linkedin.com/in/rajul-gupta-5b87a0188/)
+[Rajul Gupta](https://github.com/rajul97) · SOC Analyst · London · [LinkedIn](https://linkedin.com/in/rajul-gupta-5b87a0188/)
 
 </div>

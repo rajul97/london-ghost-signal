@@ -67,6 +67,6 @@ python -m http.server 8000     # open http://localhost:8000
 
 <div align="center">
 
-[Rajul Gupta](https://github.com/rajul97) · SOC Analyst · London · [LinkedIn](https://linkedin.com/in/rajul-gupta-5b87a0188/)
+[Rajul Gupta](https://github.com/rajul97) · SOC Analyst · London · [LinkedIn](https://linkedin.com/in/rajulgupta-cybersecurity/)
 
 </div>

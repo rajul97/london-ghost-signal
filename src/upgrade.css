@@ -1,0 +1,27 @@
+/* Additions to the HUD for the scan, the cab and the access-point game */
+#gs-chip{position:absolute;left:.9rem;bottom:.9rem;display:flex;align-items:center;gap:.8rem;font-size:.78rem;color:#ff9a90}
+#gs-chip .done{color:#7dffb0}
+#gs-scan{pointer-events:auto;position:relative;overflow:hidden}
+#gs-scan .kbd{margin-right:.15rem}
+#gs-cool{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--cyan);transform:scaleX(0);transform-origin:left}
+.gs-help{color:#c7d6e6;margin:.2rem 0 .8rem}
+#gs-wave{width:100%;height:auto;display:block;background:#050b13;border:1px solid #1b2a3d;border-radius:8px}
+.gs-lock{height:6px;margin:.7rem 0 1rem;background:#122033;border-radius:3px;overflow:hidden}
+.gs-lock i{display:block;height:100%;width:0;background:#7dffb0}
+.gs-row{display:grid;grid-template-columns:6.5rem 1fr;align-items:center;gap:.8rem;margin:.6rem 0}
+.gs-row input{width:100%;accent-color:var(--cyan);height:2rem}
+/* Blurring a moving 3D scene behind every button costs more than drawing part of the scene */
+#topbar .btn,#missions,#hud .btn,#prompt,#modal{backdrop-filter:none;-webkit-backdrop-filter:none}
+#topbar .btn,#hud .btn{background:#0b121ce6}
+#missions{background:#090f18d9}
+#t-jump,#t-out{bottom:104px}
+#t-out{display:none}
+.gs-driving #t-out{display:block}
+.gs-driving #t-jump,.gs-driving #t-run{display:none}
+@media (max-width:760px),(pointer:coarse){
+  #gs-chip{left:.7rem;top:4.2rem;bottom:auto;flex-direction:column;align-items:flex-start;gap:.35rem}
+}
+@media (pointer:coarse) and (min-width:761px){#gs-chip{top:19rem}}
+
+/* E leaves the cab while driving, so street prompts wait */
+.gs-driving #prompt,.gs-driving #t-act{display:none}

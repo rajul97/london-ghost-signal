@@ -168,14 +168,21 @@ function fitResolution() {
   const mp = { medium: .72, low: .6 }[tier]; adapt.max = mp ? Math.min(adapt.base, Math.max(.55, Math.sqrt(mp * 1e6 / (innerWidth * innerHeight)))) : adapt.base;
   C.renderer.setPixelRatio(adapt.max * adapt.k);
 }
-const adapt = { base: 1, max: 1, k: 1, acc: 0, n: 0, last: 0, good: 0 };
+const adapt = { base: 1, max: 1, k: 1, acc: 0, n: 0, last: 0, good: 0, from: null, hold: 0 };
 function autoScale(now) {
   const d = now - adapt.last; adapt.last = now;
   if (forced || document.hidden || d > 120 || d <= 0) { adapt.acc = adapt.n = 0; return; } // a stalled tab says nothing about the GPU
   adapt.acc += d; if (++adapt.n < 45) return;
   const ms = adapt.acc / adapt.n; adapt.acc = adapt.n = 0; let k = adapt.k;
-  if (ms > 21) { k = Math.max(Q.minScale, k * (ms > 30 ? .8 : .9)); adapt.good = 0; if (k === adapt.k && ms > 28 && Q.mirror > .25) Q.mirror = .25; else if (k === adapt.k && ms > 36 && Q.mirror) Q.mirror = 0; }
-  else if (ms < 17.4 && k < 1) { if (++adapt.good > 7) { k = Math.min(1, k * 1.08); adapt.good = 0; } }
+  if (adapt.hold > 0) { adapt.hold--; return; }
+  if (ms > 21) {
+    const floor = Math.min(1, Math.max(Q.minScale, .6 / adapt.max)); adapt.good = 0;
+    if (!adapt.from) adapt.from = { ms, k, mirror: Q.mirror };
+    if (k > floor) k = Math.max(floor, k * (ms > 30 ? .8 : .9));
+    else if (ms > adapt.from.ms * .88) { k = adapt.from.k; Q.mirror = adapt.from.mirror; adapt.from = null; adapt.hold = 40; } // fewer pixels did not help, so the GPU is not the limit: give the quality back
+    else if (ms > 28 && Q.mirror > .25) Q.mirror = .25; else if (ms > 36 && Q.mirror) Q.mirror = 0;
+  } else adapt.from = null;
+  if (ms < 17.4 && k < 1) { if (++adapt.good > 7) { k = Math.min(1, k * 1.08); adapt.good = 0; } }
   if (k !== adapt.k) { adapt.k = k; C.renderer.setPixelRatio(adapt.max * k); }
 }
 
@@ -188,4 +195,4 @@ function frame(dt, t, started) {
   const p = window.__g.st.pos; C.moon.position.set(p.x - 5, 26, p.z + 7); C.moon.target.position.set(p.x, 0, p.z); C.moon.target.updateMatrixWorld();
   hooks.cabLamp.intensity = hooks.driving ? 90 : 0;
 }
-hooks.debug = () => ({ T, C, U, Q, P, play, adapt });
+hooks.debug = () => ({ T, C, U, Q, P, play, adapt, autoScale });
